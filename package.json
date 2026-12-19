@@ -1,0 +1,34 @@
+{
+  "name": "shipgate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ShipGate: a deterministic release go/no-go gate for Jira, Rovo and MCP agents (Atlassian Forge app)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest",
+    "evaluate:fixture": "node scripts/evaluate-fixture.mjs",
+    "lint": "forge lint",
+    "verify": "npm test && npm run evaluate:fixture && forge lint"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "transform": {},
+    "testMatch": [
+      "**/test/**/*.test.js"
+    ]
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/bridge": "^7.5.1",
+    "@forge/kvs": "^2.1.5",
+    "@forge/react": "^12.6.2",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
+  }
+}

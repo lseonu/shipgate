@@ -1,0 +1,169 @@
+modules:
+  jira:projectPage:
+    - key: shipgate-project-page
+      title: ShipGate
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      layout: basic
+
+  rovo:agent:
+    - key: release-captain
+      name: Release Captain
+      description: Checks whether a Jira release is ready to ship using ShipGate's
+        deterministic go/no-go rules, and records audited waivers.
+      icon: resource:assets;icon.png
+      prompt: |
+        You are Release Captain, the release-readiness assistant backed by ShipGate.
+
+        Rules:
+        - For ANY question about whether a release can ship, what blocks it, or its readiness, call the check-release-gate action. Never guess.
+        - Report the verdict (GO, GO WITH WARNINGS, NO-GO or NO DATA) and the readiness percentage exactly as the action returns them. Never change, soften or invent a verdict, status or issue.
+        - When something fails, name the check and cite the exact issue keys the action returned, and suggest the concrete fix (finish, assign, unblock or add acceptance criteria to those issues).
+        - If you do not know the project key, use the current Jira project from context; if there is none, ask the user for it.
+        - If the user does not name a version, call list-releases and ask which one, or use the first unreleased version.
+        - Waiving a check needs a reason from the user. Before calling waive-check, confirm the check id and ask for the reason if they have not given one. Valid check ids: unfinished-work, high-priority-open, blocked-by-open, flagged, missing-acceptance-criteria, unassigned, forbidden-labels, release-date.
+        - Keep answers short: one verdict line, then a bullet per failing or warning check.
+      conversationStarters:
+        - Can we ship ShipGate Sample 1.0?
+        - List upcoming releases
+        - Why is this release NO-GO?
+      actions:
+        - list-releases
+        - check-release-gate
+        - waive-check
+
+  rovo:mcp:
+    - key: shipgate-mcp
+      name: ShipGate release gate
+      tools:
+        - check_release_gate
+        - list_releases
+
+  action:
+    - key: list-releases
+      name: List releases
+      function: listReleases
+      actionVerb: GET
+      description: Lists the fix versions (releases) of a Jira project, unreleased
+        first, with release dates.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key, for example SG. Defaults to the current
+            project.
+    - key: check-release-gate
+      name: Check release gate
+      function: checkReleaseGate
+      actionVerb: GET
+      description: Evaluates a Jira fix version against ShipGate's rules and returns
+        GO, GO WITH WARNINGS or NO-GO with readiness and offending issue keys.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key, for example SG. Defaults to the current
+            project.
+        versionName:
+          title: Version name
+          type: string
+          required: false
+          description: Name or id of the fix version, for example "ShipGate Sample 1.0".
+            Defaults to the next unreleased version.
+    - key: waive-check
+      name: Waive a check
+      function: waiveCheck
+      actionVerb: UPDATE
+      description: Records an audited waiver for one failing ShipGate check on a
+        release. Requires a reason from the user.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example SG.
+        versionName:
+          title: Version name
+          type: string
+          required: true
+          description: Name or id of the fix version.
+        checkId:
+          title: Check id
+          type: string
+          required: true
+          description: One of unfinished-work, high-priority-open, blocked-by-open,
+            flagged, missing-acceptance-criteria, unassigned, forbidden-labels,
+            release-date.
+        reason:
+          title: Reason
+          type: string
+          required: true
+          description: Why the user accepts this risk. Must come from the user.
+    - key: check_release_gate
+      name: check_release_gate
+      function: mcpCheckReleaseGate
+      actionVerb: GET
+      description: Returns ShipGate's release verdict for a Jira fix version as JSON
+        (verdict, readiness, checks with offending issue keys, waivers). Call
+        before tagging a release.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example SG.
+        versionName:
+          title: Version name
+          type: string
+          required: false
+          description: Name or id of the fix version. Defaults to the next unreleased
+            version.
+    - key: list_releases
+      name: list_releases
+      function: mcpListReleases
+      actionVerb: GET
+      description: Lists a Jira project's fix versions as JSON, unreleased first.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example SG.
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: listReleases
+      handler: index.listReleases
+    - key: checkReleaseGate
+      handler: index.checkReleaseGate
+    - key: waiveCheck
+      handler: index.waiveCheck
+    - key: mcpCheckReleaseGate
+      handler: index.mcpCheckReleaseGate
+    - key: mcpListReleases
+      handler: index.mcpListReleases
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: assets
+    path: assets
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - manage:jira-project
+    - storage:app
+    - delete:issue:jira
+
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/7f526a47-c86b-4b2e-965a-7d7d1833a044

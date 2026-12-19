@@ -1,0 +1,385 @@
+{
+ "_comment": "SAMPLE fixture data shaped like /rest/api/3/search/jql, not real customer data",
+ "version": {
+  "id": "10000",
+  "name": "ShipGate Sample 1.0",
+  "releaseDate": "2099-01-01",
+  "released": false
+ },
+ "flaggedFieldId": "customfield_10021",
+ "issues": [
+  {
+   "key": "SAMPLE-1",
+   "fields": {
+    "summary": "[Sample] Payment retry crashes on timeout",
+    "status": {
+     "name": "In Progress",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "priority": {
+     "name": "Highest"
+    },
+    "issuetype": {
+     "name": "Bug"
+    },
+    "assignee": {
+     "accountId": "sample-user",
+     "displayName": "Sample User"
+    },
+    "labels": [
+     "shipgate-sample"
+    ],
+    "description": {
+     "type": "doc",
+     "version": 1,
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "type": "text",
+         "text": "Crash when the gateway times out."
+        }
+       ]
+      }
+     ]
+    },
+    "issuelinks": [],
+    "customfield_10021": null
+   }
+  },
+  {
+   "key": "SAMPLE-2",
+   "fields": {
+    "summary": "[Sample] Export invoices as PDF",
+    "status": {
+     "name": "In Progress",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "issuetype": {
+     "name": "Story"
+    },
+    "assignee": {
+     "accountId": "sample-user",
+     "displayName": "Sample User"
+    },
+    "labels": [
+     "shipgate-sample"
+    ],
+    "description": {
+     "type": "doc",
+     "version": 1,
+     "content": [
+      {
+       "type": "heading",
+       "attrs": {
+        "level": 3
+       },
+       "content": [
+        {
+         "type": "text",
+         "text": "Acceptance criteria"
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "type": "text",
+         "text": "Given a release, when evaluated, then a verdict is shown."
+        }
+       ]
+      }
+     ]
+    },
+    "issuelinks": [
+     {
+      "type": {
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks"
+      },
+      "inwardIssue": {
+       "key": "SAMPLE-8",
+       "fields": {
+        "summary": "[Sample] Upstream dependency",
+        "status": {
+         "name": "To Do",
+         "statusCategory": {
+          "key": "new"
+         }
+        }
+       }
+      }
+     }
+    ],
+    "customfield_10021": null
+   }
+  },
+  {
+   "key": "SAMPLE-3",
+   "fields": {
+    "summary": "[Sample] Dark mode for settings",
+    "status": {
+     "name": "Done",
+     "statusCategory": {
+      "key": "done"
+     }
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "issuetype": {
+     "name": "Story"
+    },
+    "assignee": {
+     "accountId": "sample-user",
+     "displayName": "Sample User"
+    },
+    "labels": [
+     "shipgate-sample"
+    ],
+    "description": {
+     "type": "doc",
+     "version": 1,
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "type": "text",
+         "text": "Users want dark mode."
+        }
+       ]
+      }
+     ]
+    },
+    "issuelinks": [],
+    "customfield_10021": null
+   }
+  },
+  {
+   "key": "SAMPLE-4",
+   "fields": {
+    "summary": "[Sample] Audit log retention setting",
+    "status": {
+     "name": "In Progress",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "issuetype": {
+     "name": "Story"
+    },
+    "assignee": null,
+    "labels": [
+     "shipgate-sample"
+    ],
+    "description": {
+     "type": "doc",
+     "version": 1,
+     "content": [
+      {
+       "type": "heading",
+       "attrs": {
+        "level": 3
+       },
+       "content": [
+        {
+         "type": "text",
+         "text": "Acceptance criteria"
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "type": "text",
+         "text": "Given a release, when evaluated, then a verdict is shown."
+        }
+       ]
+      }
+     ]
+    },
+    "issuelinks": [],
+    "customfield_10021": null
+   }
+  },
+  {
+   "key": "SAMPLE-5",
+   "fields": {
+    "summary": "[Sample] Login page copy update",
+    "status": {
+     "name": "Done",
+     "statusCategory": {
+      "key": "done"
+     }
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "issuetype": {
+     "name": "Story"
+    },
+    "assignee": {
+     "accountId": "sample-user",
+     "displayName": "Sample User"
+    },
+    "labels": [
+     "shipgate-sample"
+    ],
+    "description": {
+     "type": "doc",
+     "version": 1,
+     "content": [
+      {
+       "type": "heading",
+       "attrs": {
+        "level": 3
+       },
+       "content": [
+        {
+         "type": "text",
+         "text": "Acceptance criteria"
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "type": "text",
+         "text": "Given a release, when evaluated, then a verdict is shown."
+        }
+       ]
+      }
+     ]
+    },
+    "issuelinks": [],
+    "customfield_10021": null
+   }
+  },
+  {
+   "key": "SAMPLE-6",
+   "fields": {
+    "summary": "[Sample] Rate limit the public API",
+    "status": {
+     "name": "Done",
+     "statusCategory": {
+      "key": "done"
+     }
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "issuetype": {
+     "name": "Story"
+    },
+    "assignee": {
+     "accountId": "sample-user",
+     "displayName": "Sample User"
+    },
+    "labels": [
+     "shipgate-sample"
+    ],
+    "description": {
+     "type": "doc",
+     "version": 1,
+     "content": [
+      {
+       "type": "heading",
+       "attrs": {
+        "level": 3
+       },
+       "content": [
+        {
+         "type": "text",
+         "text": "Acceptance criteria"
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "type": "text",
+         "text": "Given a release, when evaluated, then a verdict is shown."
+        }
+       ]
+      }
+     ]
+    },
+    "issuelinks": [],
+    "customfield_10021": null
+   }
+  },
+  {
+   "key": "SAMPLE-7",
+   "fields": {
+    "summary": "[Sample] Release notes draft",
+    "status": {
+     "name": "Done",
+     "statusCategory": {
+      "key": "done"
+     }
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "assignee": {
+     "accountId": "sample-user",
+     "displayName": "Sample User"
+    },
+    "labels": [
+     "shipgate-sample"
+    ],
+    "description": null,
+    "issuelinks": [],
+    "customfield_10021": null
+   }
+  },
+  {
+   "key": "SAMPLE-8",
+   "fields": {
+    "summary": "[Sample] Upstream dependency",
+    "status": {
+     "name": "To Do",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "priority": {
+     "name": "Medium"
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "assignee": {
+     "accountId": "sample-user",
+     "displayName": "Sample User"
+    },
+    "labels": [
+     "shipgate-sample"
+    ],
+    "description": null,
+    "issuelinks": [],
+    "customfield_10021": null
+   }
+  }
+ ]
+}

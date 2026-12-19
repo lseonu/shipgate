@@ -11,7 +11,7 @@ A deterministic release go/no-go gate for Jira, served the same way to people, R
 
 ## Stage One checklist
 - [x] `forge deploy -e production` succeeded (app 3.3.0)
-- [ ] Distribution sharing enabled in the developer console; install link copied
+- [x] Distribution sharing enabled in the developer console (Sharing with anyone, Jira); install link in docs/devpost-entry.md
 - [ ] install link tested on a second site
 - [x] Project → ShipGate → Load sample release → NO-GO 37% shown (verified live on the test site; fixing the issues turns it GO 100%)
 - [ ] Release Captain answers "Can we ship ShipGate Sample 1.0?" with the same verdict (not checked: Rovo chat not active on the test site)
